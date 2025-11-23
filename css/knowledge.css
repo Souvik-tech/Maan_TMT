@@ -1,0 +1,82 @@
+.popup {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* background: rgba(0, 0, 0, 0.5); */
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-content {
+      backdrop-filter: blur(50px);
+  background: rgb(255, 255, 255,0.5);
+  width: 1000px;
+  padding: 70px 45px;
+  position: relative;
+  border-radius: 25px;
+}
+
+.pop-up-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--color-blue);
+  font-family: var(--secondary-font);
+  margin-bottom: 30px;
+}
+
+.close {
+  border-radius: 50%;
+  background: #D9DADF;
+  height: 38px;
+  width: 38px;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  top: 23px;
+  line-height: 0;
+  align-items: center;
+  right: 23px;
+  /* float: right; */
+  cursor: pointer;
+  font-size: 24px;
+}
+
+.card-knowledgeWrap .pressSlide .pressCard .pressImg {
+  height: 252px;
+}
+
+.popup {
+  padding: 70px 45px;
+}
+
+.card-knowledgeWrap .pressTextInn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-knowledgeWrap .press-btn {
+  width: 50px;
+  height: 50px;
+  background-color: #008FFF;
+  border-radius: 50%;
+  transition: 0.4s;
+  justify-content: center;
+}
+
+.card-knowledgeWrap .pressSlide .pressCard .press-text {
+  width: calc(100% - 35px);
+}
+
+.card-knowledgeWrap .pressSlide .pressCard:hover {
+  cursor: pointer;
+}
+
+.card-knowledgeWrap .pressSlide .pressCard:hover .press-btn {
+  background-color: var(--color-red);
+}
+
+.knowledge-card-container{
+  position: relative;
+}

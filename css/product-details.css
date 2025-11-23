@@ -1,0 +1,361 @@
+.advantageCard {
+    padding: 20px;
+    border-radius: 12px;
+    padding: 30px 20px;
+    background-color: #fff;
+    box-shadow: none;
+    transition: 0.4s;
+}
+
+.advantageCard h5 {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 700;
+    font-family: var(--secondary-font);
+    margin-bottom: 15px;
+}
+
+.advantageCard p {}
+
+.advantageCard:hover :where(h5, p) {
+    color: #fff;
+}
+
+.advantages {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.advantageCard:hover {
+    box-shadow: 0 4px 88px 3px rgba(213, 0, 9, 0.65);
+    background-color: var(--color-red);
+}
+
+
+
+
+
+.center-wrap-parent {
+    /* margin-top: 30px; */
+    width: 100%;
+    padding: 40px 30px;
+    padding-top: 100px;
+    display: flex;
+    box-shadow: 0 4px 55px 16px rgba(70, 141, 199, 0.17);
+    border-radius: 30px;
+    justify-content: center;
+}
+
+.center-wrap {
+    position: relative;
+    width: 450px;
+    height: 450px;
+}
+
+.center-main-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Common style for each feature */
+.center-feature {
+    display: flex;
+    position: absolute;
+    align-items: center;
+    /* text-align: center; */
+    /* width: 160px; */
+    font-size: 14px;
+    color: #000;
+}
+
+.center-feature .smaill-IcCirc {
+    width: 75px;
+    height: 75px;
+    padding: 5px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background-color: rgba(237, 239, 244, 1);
+    padding: 12px;
+    border: 1px solid rgba(102, 102, 102, 1);
+    margin-bottom: 5px;
+}
+
+.center-feature .smaill-IcCirc img {
+    width: 100%;
+}
+
+.fdc {
+    flex-direction: column;
+}
+
+.fdrr {
+    flex-direction: row-reverse;
+}
+
+.fdcr {
+    flex-direction: column-reverse;
+}
+
+/* Positioning */
+.center-feature p {
+    width: calc(100% - 80px);
+    /* display: inline; */
+    margin-right: 10px !important;
+}
+
+.center-feature.top {
+    width: 600px;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+
+}
+
+.table-responsive {
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid #00000040;
+}
+
+.center-feature.left-top {
+    top: 30%;
+    left: -300px;
+}
+
+.center-feature.right-top {
+    top: 30%;
+    right: -285px;
+}
+
+.center-feature.left-bottom {
+    bottom: 5%;
+    left: -170px;
+}
+
+.center-feature.right-bottom {
+    bottom: 5%;
+    right: -220px;
+}
+
+
+.tableWrap {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.tmt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--secondary-font);
+    /* font-family: Arial, sans-serif; */
+    text-align: center;
+    color: #fff;
+    /* overflow: hidden; */
+    /* border: 1px solid rgba(255,255,255,0.3); */
+    border-radius: 30px 30px 0 0;
+}
+
+.tmt-table thead {
+    background: #003DA5;
+    /* Blue header */
+}
+
+.tmt-table th,
+.tmt-table td {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 10px 8px;
+    font-size: 18px;
+}
+
+.tmt-table th {
+    font-size: 20px;
+}
+
+.tmtCalculator .getInTouchWrap::after {
+    content: normal;
+}
+
+.tmtCalculator .getInTouchWrap {
+    box-shadow: 0 4px 35px 12px rgba(69, 117, 207, 0.14);
+}
+
+.formWrap .form-label {
+    font-size: 20px;
+    line-height: 15px;
+    margin-bottom: 18px;
+    font-family: var(--secondary-font);
+}
+
+.tmtCalculator .inputBox.selectwrap::after {
+    content: "";
+    position: absolute;
+    right: 20px;
+    justify-content: center;
+    align-items: center;
+    /* display: flex; */
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+    background-image: url(../images/contact/contact-ar.png);
+    background-size: contain;
+    transform: translateY(-50%);
+    background-repeat: no-repeat;
+    border: 0;
+    top: 60%;
+}
+
+.tmtResultBox table {
+    border-radius: 9px;
+    margin-bottom: 0;
+}
+
+.t-head {
+    background-color: var(--color-red);
+    border-radius: 9px;
+}
+
+.tmtResultBox th {
+    color: #fff;
+    background-color: var(--color-red);
+    font-style: italic;
+    font-family: var(--secondary-font);
+    font-weight: 700;
+    font-size: 20px;
+    padding: 12px 30px;
+}
+
+.tmtResultBox h6 {
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--color-blue);
+    font-style: italic;
+    font-family: var(--secondary-font);
+}
+
+.yourReqBox h4 {
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--color-blue);
+    font-style: italic;
+    margin-bottom: 35px !important;
+    font-family: var(--secondary-font);
+}
+
+.reqItem {
+    font-size: 18px;
+    font-style: italic;
+    line-height: 15px;
+    font-weight: 400;
+    color: rgba(86, 86, 86, 1);
+    margin-bottom: 35px;
+    font-family: var(--secondary-font);
+}
+
+.reqItem strong {
+    font-style: normal;
+    margin-right: 55px;
+}
+
+.tmtResultBox td {
+    color: #000;
+    /* background-color: var(--color-red); */
+    /* font-style: italic; */
+    font-family: var(--secondary-font);
+    font-weight: 400;
+    font-size: 18px;
+    padding: 17px 30px;
+}
+
+.tmtResultBox td:nth-child(2n+1) {
+    border-right: 1px solid #00000040;
+}
+
+.tmtResultBox tr:not(:last-child) {
+    border-bottom: 1px solid #00000040;
+}
+
+.requirementWrap {
+    /* padding: 56px 30px; */
+    box-shadow: 0 4px 35px 12px rgba(69, 117, 207, 0.14);
+}
+
+.yourReqBox .common-btn {
+    padding: 5px;
+    padding-left: 23px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.yourReqBox {
+    padding: 56px 30px;
+    margin-bottom: 25px;
+    margin-top: 3px;
+    border-right: 1px solid #00000040;
+    /* padding-bottom: 50px; */
+}
+
+.tmtResultBox {
+    padding: 45px 30px;
+    margin-bottom: 25px;
+    padding-bottom: 0;
+}
+
+.yourReqBox .common-btn .button-dot {
+    width: 50px;
+    height: 50px;
+}
+.releated-productWrap .eachProject .prjImg{
+    height: 484px;
+}
+.releated-productWrap .slick-track{
+   margin: 0 -15px;
+}
+.releated-productWrap .eachProject{
+    padding: 0;
+}
+.prjImg img{
+    height: 100%;
+}
+.releated-productSection .eachProject:hover{
+    box-shadow: none;
+}
+
+.releated-productSection .releated-productWrap .eachProject{
+    background-color: #fff;
+}
+.releated-productWrap .thin-btn .common-btn{
+    padding: 5px ;
+    padding-left: 16px;
+}
+.noteWrap {
+    padding: 22px 42px;
+    margin-top: 0;
+    border-radius: 15px;
+}
+.rsltTable{
+    width: 650px;
+}
+.noteWrap h5 {
+    font-size: 16px;
+    font-weight: 700;
+    font-family: var(--secondary-font);
+}
+
+.noteWrap p {
+    font-style: italic;
+    margin-bottom: 35px !important;
+}
+
+
+.releated-productWrap h4 {
+    font-family: var(--secondary-font);
+    text-transform: none;
+}
+
+.advantages .smallTitle::before {
+    background-color: var(--color-red);
+}

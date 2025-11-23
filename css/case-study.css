@@ -1,0 +1,14 @@
+.leader-content .common-btn{
+    margin-top: 10px;
+    opacity: 1;
+}
+
+.ourValues .eachValues:hover{
+    background-color: var(--color-red);
+    transition: 0.4s;
+    color: #fff;
+}
+.ourValues .eachValues:hover :where(h3, p){
+    color: #fff;
+    transition: 0.4s;
+}

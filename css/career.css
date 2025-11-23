@@ -1,0 +1,45 @@
+.cr-CardHead{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 18px;
+    line-height: 25px;
+    margin-bottom: 20px;
+    font-family: var(--secondary-font);
+}
+.cr-CardHead h5{
+     font-family: var(--secondary-font);
+     margin-bottom: 0;
+}
+.diagram-sec p{
+    text-align: center;
+    margin-bottom: 40px !important;
+}
+.cr-CardHead span{
+    color: rgba(46, 39, 121, 1);
+}
+.cr-CardHead span img{
+    margin-right: 10px;
+}
+.eachCareerCard{
+    background-color: rgba(255, 255, 255, 1);
+    border-radius: 20px;
+    box-shadow: none;
+    transition: 0.4s;
+    padding: 45px 25px;
+    border-radius: 20px;
+    margin-bottom: 35px;
+}
+.eachCareerCard:hover{
+box-shadow: 0 9px 46px 6px rgba(0, 0, 0, 0.16);
+}
+.career-heading{
+    font-size: 22px;
+    line-height: 20px;
+    color: rgba(46, 39, 121, 1);
+    font-family: var(--secondary-font);
+    margin-bottom: 20px;
+}
+
+
+/* .cr-CardHead  */

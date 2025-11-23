@@ -1,0 +1,178 @@
+<div id="tmt-calculator-wrap" style="max-width:900px;margin:auto;font-family:Inter,sans-serif;">
+
+  <div style="background:white;padding:30px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.1);">
+    <h2 style="font-size:26px;font-weight:700;margin-bottom:20px;">
+      🧮 TMT Bar Calculator
+    </h2>
+
+    <div style="display:flex;gap:20px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:200px;">
+        <label>Type of Building</label>
+        <select id="buildingType" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;">
+          <option value="">Choose</option>
+          <option>Residential</option>
+          <option>Commercial</option>
+          <option>Industrial</option>
+          <option>Institutional</option>
+          <option>Mixed Use</option>
+        </select>
+      </div>
+
+      <div style="flex:1;min-width:200px;">
+        <label>City / Town</label>
+        <select id="city" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;">
+          <option>Kolkata</option>
+          <option>Mumbai</option>
+          <option>Delhi</option>
+          <option>Bangalore</option>
+          <option>Chennai</option>
+          <option>Hyderabad</option>
+          <option>Pune</option>
+          <option>Ahmedabad</option>
+          <option>Bhatinda</option>
+        </select>
+      </div>
+
+      <div style="flex:1;min-width:200px;">
+        <label>No. of Floors</label>
+        <select id="floors" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;">
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option>
+          <option>9</option><option>10</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <label>Area per Floor (sq meter)</label>
+      <input id="area" type="number" placeholder="800"
+             style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;">
+    </div>
+
+    <button id="calculateBtn"
+            style="width:100%;margin-top:20px;background:#B31312;color:white;
+            padding:15px;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;">
+      Calculate TMT Requirement
+    </button>
+
+    <div style="margin-top:15px;background:#EAF3FF;padding:15px;border-radius:8px;font-size:14px;">
+      <strong>Note:</strong><br>
+      If your City/Town is not listed, select the nearest.<br>
+      For G+1 select floors as 2, and so on.
+    </div>
+  </div>
+
+  <div id="result-card" style="display:none;margin-top:25px;background:white;padding:25px;border-radius:15px;
+       box-shadow:0 10px 30px rgba(0,0,0,0.1);">
+
+    <h3 style="font-size:22px;font-weight:700;color:#1D4ED8;margin-bottom:15px;">
+      Your Requirement
+    </h3>
+
+    <div id="summary"></div>
+
+    <table style="width:100%;margin-top:20px;border-collapse:collapse;">
+      <thead>
+        <tr style="background:#1D4ED8;color:white;">
+          <th style="padding:10px;">Section (Dia)</th>
+          <th style="padding:10px;">Number of Bars</th>
+        </tr>
+      </thead>
+      <tbody id="barTable"></tbody>
+    </table>
+
+  </div>
+
+</div>
+<script>
+document.getElementById("calculateBtn").addEventListener("click", function () {
+
+  const buildingType = document.getElementById("buildingType").value;
+  const city = document.getElementById("city").value;
+  const floors = parseInt(document.getElementById("floors").value, 10);
+  const area = parseFloat(document.getElementById("area").value);
+
+  if (!buildingType || !area) {
+    alert("Please fill required fields");
+    return;
+  }
+
+  if (isNaN(area) || area <= 0) {
+    alert("Please enter a valid area");
+    return;
+  }
+
+  // Calibrated steel kg/sqm (for *one* floor)
+  const steelPerSqm = {
+    Residential: 9.43,
+    Commercial: 11.32,
+    Industrial: 13.2,
+    Institutional: 10.37,
+    "Mixed Use": 10.94
+  };
+
+  const baseFactor = steelPerSqm[buildingType];
+
+  // ✔✔ USE FLOORS HERE
+  // Ground floor = 1.0 × baseFactor
+  // Upper floors = 1.15 × baseFactor (slightly more steel)
+  let totalSteel = 0;
+  for (let i = 1; i <= floors; i++) {
+    if (i === 1) {
+      totalSteel += area * baseFactor;
+    } else {
+      totalSteel += area * baseFactor * 1.15;
+    }
+  }
+
+  // Standard bar weights (kg/m)
+  const barWeightPerMeter = {
+    "8mm": 0.395,
+    "10mm": 0.617,
+    "12mm": 0.888,
+    "16mm": 1.578,
+    "20mm": 2.466
+  };
+
+  // Distribution of total steel
+  const distribution = {
+    "8mm": 0.33,
+    "10mm": 0.07,
+    "12mm": 0.24,
+    "16mm": 0.31,
+    "20mm": 0.05
+  };
+
+  const barLength = 12;
+  const result = {};
+
+  Object.keys(distribution).forEach(size => {
+    const weightForSize = totalSteel * distribution[size];
+    const weightPerBar = barWeightPerMeter[size] * barLength;
+    result[size] = Math.round(weightForSize / weightPerBar);
+  });
+
+  // Summary
+  document.getElementById("summary").innerHTML = `
+    <p><strong>Type of Building:</strong> ${buildingType}</p>
+    <p><strong>City:</strong> ${city}</p>
+    <p><strong>No. of Floors:</strong> ${floors}</p>
+    <p><strong>Area per Floor:</strong> ${area.toFixed(2)} sq.m</p>
+  `;
+
+  // Table
+  const tbody = document.getElementById("barTable");
+  tbody.innerHTML = "";
+  Object.keys(result).forEach(size => {
+    tbody.innerHTML += `
+      <tr>
+        <td style="padding:10px;border:1px solid #ddd;">${size}</td>
+        <td style="padding:10px;border:1px solid #ddd;text-align:center;">${result[size]}</td>
+      </tr>
+    `;
+  });
+
+  document.getElementById("result-card").style.display = "block";
+});
+</script>
+

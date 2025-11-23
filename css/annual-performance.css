@@ -1,0 +1,20 @@
+.eachAnnualP{
+    padding: 22px 30px;
+    background-color: rgba(240, 240, 240, 1);
+    box-shadow: none;
+    transition: 0.4s;
+    margin-bottom: 30px;
+    border-radius: 15px;
+    box-shadow: none;
+}
+
+.eachAnnualP:hover{
+    /* padding: 22px 30px; */
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 4px 28px 2px rgba(0, 0, 0, 0.2);
+}
+
+.eachAnnualP:hover .press-btn {
+    background-color: var(--color-red);
+    color: #fff;
+}
